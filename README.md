@@ -48,3 +48,14 @@ Landing page para **Valhalla** (auditoría de calidad y seguridad de software) c
 * `assets/img/capture-mobile.png` — Vista móvil (375px)
 * `assets/img/capture-desktop.png` — Vista escritorio (1440px)
 * `assets/img/capture-w3c.png` — Resultado de validación W3C
+
+## Capturas de Pantalla
+
+### Vista móvil (375px)
+![Vista móvil](assets/img/capture-mobile.png)
+
+### Vista escritorio (1440px)
+![Vista escritorio](assets/img/capture-desktop.png)
+
+### Validación W3C
+![Validación W3C](assets/img/capture-w3c.png)

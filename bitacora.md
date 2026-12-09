@@ -52,10 +52,8 @@
   - Validación de HTML5 en `validator.w3.org` y de CSS en `jigsaw.w3.org/css-validator/`.
   - Toma de capturas de verificación en móvil (`375px`) y escritorio (`1440px`), y consolidación de `README.md`, `PROMPTS.md` y `bitacora.md`.
 
-### Paso 7: Ajustes Visuales del Hero y la Sección Nosotros
-- **Estado:** Completado
-- **Rama:** `feat/pricing-tailwind`
-- **Cambios realizados:**
-  - Uso de `assets/img/programming.jpg` como imagen desplegada a lo ancho en el hero, con el título, la descripción y el formulario de correo sobre una capa oscura para mantener el contraste.
-  - Presentación del contenido de `#about` dentro de una tarjeta visual que acompaña a la imagen y evita que el texto quede aislado a la izquierda.
-  - Ajustes responsive y verificación visual en móvil (`375px`) y escritorio (`1440px`), sin desbordamiento horizontal.
+## Decisiones Técnicas Clave (Para Defensa)
+
+1. **Etiquetas semánticas y controles nativos sin JS:** organización con `<header>`, `<nav>`, `<main>`, `<section>`, `<article>` y `<footer>`, más `<details>`/`<summary>` en `#faq` para abrir/cerrar preguntas sin JavaScript y enlaces ancla (`#testimonial-1` a `#testimonial-3`) en testimonios.
+2. **Flexbox y CSS Grid según el tipo de distribución:** uso de Flexbox para alineaciones lineales o componentes flexibles y de CSS Grid para estructuras en filas y columnas en vistas amplias y en las tarjetas de `#pricing`.
+3. **Menú móvil sin JavaScript:** uso de `<input type="checkbox">` vinculado a su `<label>` con `:checked` y `@media (min-width: 768px)` para alternar entre menú móvil y navegación de escritorio sin scripts.
