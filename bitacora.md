@@ -11,17 +11,21 @@
 
 ### Paso 1: Configuración de Entorno, Git y Estructura de Carpetas
 - **Estado:** Completado
-- **Rama:** `main` -> creación de `feat/semantic-html`
+- **Rama:** `main` (push realizado a `origin/main`) -> creación de `feat/semantic-html`
 - **Cambios realizados:**
-  - Creación del repositorio `valhalla-landing-juan-acevedo`.
+  - Creación y conexión del repositorio remoto `https://github.com/Hinalador/valhalla-landing-juan-acevedo.git`.
   - Estructuración de directorios según requerimiento: `index.html`, `css/styles.css`, `assets/img/`, `assets/icons/`, `README.md`, `PROMPTS.md`.
-  - Selección y validación de retratos libres de Unsplash (`joseph-gonzalez-iFgRcqHznqg-unsplash.jpg`, `christopher-campbell-rDEOVtE7vOs-unsplash.jpg`, `vicky-hladynets-C8Ta0gwPbQg-unsplash.jpg`) para los avatares de testimonios en `assets/img/`, revisando correspondencia con los clientes oficiales y preparación para recorte circular con `object-fit: cover`.
-  - Commit inicial con convención `chore:`.
+  - Selección y validación de tres retratos libres de Unsplash (`joseph-gonzalez-iFgRcqHznqg-unsplash.jpg`, `christopher-campbell-rDEOVtE7vOs-unsplash.jpg`, `vicky-hladynets-C8Ta0gwPbQg-unsplash.jpg`) para los avatares en `assets/img/` y preparación de la imagen de programación para `#about`.
+  - Definición de descarga bajo demanda de íconos SVG (Lucide/Heroicons o Flaticon) para evitar recursos innecesarios.
+  - Commit inicial en `main` con convención `chore:` y creación de la rama `feat/semantic-html`.
 
 ### Paso 2: Estructura HTML5 Semántica y Accesible
-- **Estado:** En progreso...
+- **Estado:** Completado (estructura base preparada para commit en `feat/semantic-html`)
 - **Rama:** `feat/semantic-html`
-- **Cambios realizados:** *(Pendiente)*
+- **Cambios realizados:**
+  - Estructura base de `index.html` con etiquetas semánticas (`header`, `nav`, `main`, `section`, `article`, `footer`), jerarquía de encabezados (`h1` a `h3`) y textos oficiales de Valhalla.
+  - Vinculación de la tipografía `Inter` (pesos 400, 500, 600 y 700) vía Google Fonts y hoja de estilos `css/styles.css`.
+  - Interacciones planificadas sin JavaScript mediante `<input type="checkbox">` + `<label>` en navegación, `<details>`/`<summary>` en preguntas frecuentes y anclas `#testimonial-1` a `#testimonial-3` en testimonios.
 
 ### Paso 3: Estilos Base y CSS Mobile-First (Tokens y Componentes)
 - **Estado:** Pendiente
@@ -70,3 +74,27 @@
   > "Estas fotos se pueden usar para los avatares?" *(Adjuntos: `joseph-gonzalez-iFgRcqHznqg-unsplash.jpg`, `christopher-campbell-rDEOVtE7vOs-unsplash.jpg`, `vicky-hladynets-C8Ta0gwPbQg-unsplash.jpg`)*
 - **Resumen de respuesta de la IA:** Confirmó que las tres imágenes son retratos válidos de uso libre para avatares, señaló la correspondencia de género con los nombres oficiales de los testimonios (Amelia Ortiz, Jacobo Restrepo y Mariana Quintero) y recomendó renombrarlas, optimizar su peso y aplicar `border-radius: 50%` junto con `object-fit: cover` en CSS.
 - **Qué conservé o cambié y por qué:** Conservé la recomendación de usar nombres descriptivos en `assets/img/` y ajustar el encuadre en CSS para evitar distorsiones en pantallas móviles y de escritorio.
+
+### Prompt #4 — Selección de íconos SVG para cada sección de la landing
+- **Objetivo:** Elegir íconos coherentes con el diseño de referencia y las restricciones de la prueba (SVG libres como Lucide o Heroicons, sin JS) para las distintas secciones de Valhalla.
+- **Técnica aplicada:** Contexto + Restricciones + Tarea específica.
+- **Prompt exacto:**
+  > "ya tengo los avatares, me faltarían los icons, que icons recomiendas que use?"
+- **Resumen de respuesta de la IA:** Recomendó íconos de Lucide o Heroicons acordes con cada bloque (servicios, signo `+` en FAQ, menú móvil y retorno arriba), recordando usar `aria-hidden="true"` en íconos decorativos, `currentColor` para controlar el color desde CSS y respetar la regla de usar 3 indicadores (`#testimonial-1` a `#testimonial-3`) en testimonios en lugar de flechas con JS.
+- **Qué conservé o cambié y por qué:** Conservé la elección de íconos limpios de trazo uniforme y el uso de `aria-hidden="true"` en íconos decorativos para reforzar la accesibilidad exigida en la rúbrica.
+
+### Prompt #5 — Intento de usar Tailwind para todo el proyecto vs. restricción del core CSS
+- **Objetivo:** Consultar cómo instalar Tailwind en el proyecto desde la terminal/editor para maquetar todo el sitio.
+- **Técnica aplicada:** Contexto visual (captura de VS Code y terminal) + Tarea.
+- **Prompt exacto:**
+  > "Así va el proyecto, quiero hacerlo todo con tailwind. dame las lineas para instalarlo aqui mismo" *(Adjunto: captura de pantalla del entorno en VS Code)*
+- **Resumen de respuesta de la IA:** Indicó que no se permite `npm` ni usar Tailwind para todo el sitio, ya que el CSS del *core* debe ser CSS vanilla propio (variables, Flexbox y Grid) y Tailwind v3 (`https://cdn.tailwindcss.com/3.4.17`) solo se permite por CDN y con `preflight` desactivado para la sección `#pricing` del Plus A.
+- **Qué conservé o cambié y por qué:** Conservé la regla de mantener `css/styles.css` en CSS vanilla para el *core* y reservar Tailwind v3 CDN únicamente para el Plus A, evitando penalizaciones en la rúbrica de CSS y restricciones técnicas.
+
+### Prompt #6 — Estrategia de carga de íconos y avance al Paso 2 (HTML semántico)
+- **Objetivo:** Definir el flujo de descarga puntual de íconos desde Flaticon y obtener la estructura HTML5 semántica para el Paso 2 en la rama `feat/semantic-html`.
+- **Técnica aplicada:** Contexto + Restricciones + Tarea específica.
+- **Prompt exacto:**
+  > "Ok perfecto, entonces aun no voy a instalar nada, voy a ir paso por paso. https://www.flaticon.com/icon-fonts-most-downloaded?weight=bold&type=uicon Tengo la siguiente página para sacar mis iconos, no voy a bajarme todos, a medida de que vaya necesitando me avisas y los voy buscando y descargando de la página. Dime cual es el siguiente paso luego de tener los 3 avatares"
+- **Resumen de respuesta de la IA:** Indicó avanzar al Paso 2 (HTML5 semántico y accesible) en la rama `feat/semantic-html`, explicó las decisiones de estructura sin JavaScript y entregó el esqueleto completo de `index.html` con los textos oficiales de Valhalla y la tipografía Inter.
+- **Qué conservé o cambié y por qué:** Conservé la descarga bajo demanda de íconos desde Flaticon para evitar archivos no utilizados y mantuve el esqueleto HTML libre de JavaScript y frameworks en el núcleo.
