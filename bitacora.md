@@ -20,22 +20,21 @@
   - Commit inicial en `main` con convención `chore:` y creación de la rama `feat/semantic-html`.
 
 ### Paso 2: Estructura HTML5 Semántica y Accesible
-- **Estado:** Completado (estructura base preparada para commit en `feat/semantic-html`)
-- **Rama:** `feat/semantic-html`
+- **Estado:** Completado (PR hacia `main` creado y fusionado)
+- **Rama:** `feat/semantic-html` -> `main`
 - **Cambios realizados:**
   - Estructura base de `index.html` con etiquetas semánticas (`header`, `nav`, `main`, `section`, `article`, `footer`), jerarquía de encabezados (`h1` a `h3`) y textos oficiales de Valhalla.
   - Vinculación de la tipografía `Inter` (pesos 400, 500, 600 y 700) vía Google Fonts y hoja de estilos `css/styles.css`.
   - Interacciones planificadas sin JavaScript mediante `<input type="checkbox">` + `<label>` en navegación, `<details>`/`<summary>` en preguntas frecuentes y anclas `#testimonial-1` a `#testimonial-3` en testimonios.
 
-### Paso 3: Estilos Base y CSS Mobile-First (Tokens y Componentes)
-- **Estado:** Pendiente
+### Paso 3 y Paso 4: CSS Vanilla Mobile-First y Responsive
+- **Estado:** Completado
 - **Rama:** `feat/css-mobile-first`
-- **Cambios realizados:** *(Pendiente)*
-
-### Paso 4: Responsive Desktop, Menú Móvil y Carrusel CSS-Only
-- **Estado:** Pendiente
-- **Rama:** `feat/responsive-interactions`
-- **Cambios realizados:** *(Pendiente)*
+- **Cambios realizados:**
+  - Validación e integración en `assets/icons/` de los tres íconos SVG (`rocket-lunch.svg` para Publicación, `chart-pie-alt.svg` para Analítica y `headset.svg` para Acompañamiento).
+  - Definición de variables CSS obligatorias en `:root` (`--color-bg`, `--color-surface`, `--color-footer`, `--color-accent`, `--color-text`, `--color-muted`, `--color-on-accent`, `--color-error`, radios de `999px` y `24px`).
+  - Maquetación mobile-first desde `320px` y adaptación responsive para tablet (`768px`) y escritorio (`1024px` - `1440px`) con CSS vanilla claro y directo (Flexbox, CSS Grid, validación `:invalid`, acordeón nativo `<details>`, menú móvil con checkbox sin JS y enlaces `#testimonial-1` a `#testimonial-3`).
+  - Sincronización de `origin/main` dentro de `feat/css-mobile-first` y verificación del flujo de ramas en GitLens.
 
 ### Paso 5: Plus A — Sección de Precios con Tailwind CSS v3 (CDN)
 - **Estado:** Pendiente
@@ -98,3 +97,91 @@
   > "Ok perfecto, entonces aun no voy a instalar nada, voy a ir paso por paso. https://www.flaticon.com/icon-fonts-most-downloaded?weight=bold&type=uicon Tengo la siguiente página para sacar mis iconos, no voy a bajarme todos, a medida de que vaya necesitando me avisas y los voy buscando y descargando de la página. Dime cual es el siguiente paso luego de tener los 3 avatares"
 - **Resumen de respuesta de la IA:** Indicó avanzar al Paso 2 (HTML5 semántico y accesible) en la rama `feat/semantic-html`, explicó las decisiones de estructura sin JavaScript y entregó el esqueleto completo de `index.html` con los textos oficiales de Valhalla y la tipografía Inter.
 - **Qué conservé o cambié y por qué:** Conservé la descarga bajo demanda de íconos desde Flaticon para evitar archivos no utilizados y mantuve el esqueleto HTML libre de JavaScript y frameworks en el núcleo.
+
+### Prompt #7 — CSS Vanilla Mobile-First e integración de íconos en Servicios
+- **Objetivo:** Obtener el listado exacto de íconos necesarios para `#services` y generar la hoja de estilos `css/styles.css` bajo enfoque mobile-first respetando los tokens de diseño.
+- **Técnica aplicada:** Contexto + Restricciones + Tarea específica.
+- **Prompt exacto:**
+  > "Listo pasemos al siguiente paso"
+- **Resumen de respuesta de la IA:** Indicó los 3 íconos SVG puntuales a descargar para `#services` (`icon-publish.svg`, `icon-analytics.svg`, `icon-support.svg`) y entregó el código base de `css/styles.css` mobile-first con todas las variables obligatorias, estados de validación de formulario, acordeón CSS-only con `<details>` y tarjetas de testimonios.
+- **Qué conservé o cambié y por qué:** Conservé la separación de variables CSS en `:root` y la resolución de interacciones sin JavaScript (`details`), ajustando las rutas locales de imágenes e íconos a la estructura de `assets/` y simplificando selectores avanzados para defender cada línea con claridad.
+
+### Prompt #8 — Aviso de Live Server al ejecutar checkout y editar Markdown
+- **Objetivo:** Identificar el origen del aviso de Live Server mostrado en VS Code tras ejecutar `git checkout -b feat/css-mobile-first` y confirmar que la rama quedó creada correctamente.
+- **Técnica aplicada:** Contexto visual (captura de VS Code y terminal) + Diagnóstico de error.
+- **Prompt exacto:**
+  > "Me salió este aviso al pegar el chackout" *(Adjunto: captura de pantalla en VS Code con el aviso de Live Server y la terminal en `feat/css-mobile-first`)*
+- **Resumen de respuesta de la IA:** Explicó que el aviso proviene de Live Server al detectar un archivo Markdown (`bitacora.md`) sin etiquetas `<head>` o `<body>`, no de Git, y confirmó que `feat/css-mobile-first` quedó activa.
+- **Qué conservé o cambié y por qué:** Conservé el flujo en la rama `feat/css-mobile-first` y descarté el aviso de Live Server para continuar con la maquetación CSS sin distracciones.
+
+### Prompt #9 — Validación de íconos SVG descargados para la sección de servicios
+- **Objetivo:** Confirmar si tres íconos SVG descargados (`chart-pie-alt.svg`, `headset.svg`, `rocket-lunch.svg`) son adecuados para los bloques de la sección `#services` de Valhalla.
+- **Técnica aplicada:** Contexto visual (captura de los archivos SVG) + Tarea específica.
+- **Prompt exacto:**
+  > "Estos 3 icons me sirven?" *(Adjunto: captura de `chart-pie-alt.svg`, `headset.svg` y `rocket-lunch.svg`)*
+- **Resumen de respuesta de la IA:** Confirmó que los tres íconos SVG son aptos por su trazo limpio y fondo transparente, y propuso asignarlos a Analítica (`chart-pie-alt.svg`), Acompañamiento (`headset.svg`) y Publicación (`rocket-lunch.svg`), verificando rutas y nombres en `assets/icons/`.
+- **Qué conservé o cambié y por qué:** Conservé la asignación temática de cada ícono al servicio correspondiente y mantuve el control de rutas relativas en `assets/icons/` para asegurar que carguen tanto en local como en GitHub Pages.
+
+### Prompt #10 — Archivo index.html vacío al cambiar a feat/css-mobile-first
+- **Objetivo:** Resolver por qué `index.html` apareció vacío en la rama `feat/css-mobile-first` y restaurar el código HTML5 semántico conectado con los íconos de servicios.
+- **Técnica aplicada:** Contexto visual (captura de VS Code en `feat/css-mobile-first`) + Diagnóstico y restauración.
+- **Prompt exacto:**
+  > "En esta rama tengo el html vacío" *(Adjunto: captura de VS Code mostrando `index.html` vacío en `feat/css-mobile-first` y los 3 SVG en `assets/icons/`)*
+- **Resumen de respuesta de la IA:** Explicó que la rama se creó desde `main` sin haber fusionado antes los cambios de `feat/semantic-html`, dio pasos con verificación para recuperar el archivo y entregó el `index.html` completo actualizado con los íconos `rocket-lunch.svg`, `chart-pie-alt.svg` y `headset.svg`.
+- **Qué conservé o cambié y por qué:** Conservé la estructura semántica y sin JavaScript de `index.html` e integré los nombres reales de los SVG descargados en `assets/icons/`.
+
+### Prompt #11 — Rama feat/css-mobile-first no visible aún en GitHub
+- **Objetivo:** Entender por qué la rama `feat/css-mobile-first` no aparecía en la interfaz de GitHub y cuál es el orden correcto para subirla y abrir su Pull Request.
+- **Técnica aplicada:** Contexto visual (captura de la vista de Pull Request en GitHub) + Diagnóstico de flujo Git.
+- **Prompt exacto:**
+  > "En gh aún no sale la nueva rama de mobile first" *(Adjunto: captura de GitHub en `Comparing changes` mostrando `main` y `feat/semantic-html`)*
+- **Resumen de respuesta de la IA:** Explicó que GitHub solo muestra ramas empujadas al remoto, indicó fusionar primero `feat/semantic-html` en `main`, y dio los comandos para hacer commit, push de `feat/css-mobile-first` y sincronizar `origin/main` sin perder cambios.
+- **Qué conservé o cambié y por qué:** Conservé el flujo de Pull Requests secuenciales hacia `main` para mantener un historial de Git ordenado y trazable como exige la rúbrica.
+
+### Prompt #12 — Confirmación del orden de merge entre feat/semantic-html, main y feat/css-mobile-first
+- **Objetivo:** Validar si el flujo correcto consiste en fusionar primero `feat/semantic-html` en `main` y luego incorporar los cambios de `main` en `feat/css-mobile-first`.
+- **Técnica aplicada:** Contexto de flujo Git + Confirmación de procedimiento.
+- **Prompt exacto:**
+  > "Entonces los cambios de la rama semantic-html debo mergearlos a main? y luego mergear los cambios de main a la nueva rama de mobile first?"
+- **Resumen de respuesta de la IA:** Confirmó que ese orden es el correcto, explicó por qué mantiene `main` limpio y actualiza `feat/css-mobile-first` con el HTML base, y entregó los comandos de `commit`, `push`, `fetch`, `merge origin/main` y `push` final.
+- **Qué conservé o cambié y por qué:** Conservé el flujo de Pull Request hacia `main` antes de sincronizar la rama de estilos para evitar desfasajes de código y mantener un historial de Git claro.
+
+### Prompt #13 — Descripción al crear el Pull Request de feat/semantic-html en GitHub
+- **Objetivo:** Decidir si conviene incluir una descripción en el Pull Request de `feat/semantic-html` hacia `main` y obtener un texto breve para completarlo.
+- **Técnica aplicada:** Contexto visual (captura de pantalla del formulario de PR en GitHub) + Consulta puntual.
+- **Prompt exacto:**
+  > "Le meto alguna descripción?" *(Adjunto: captura de GitHub en `Comparing changes` con `base: main` y `compare: feat/semantic-html`)*
+- **Resumen de respuesta de la IA:** Recomendó agregar una descripción corta para dar contexto al historial de PRs, entregó pasos con verificación para crear, fusionar y sincronizar `origin/main`, y propuso un texto resumen del HTML semántico.
+- **Qué conservé o cambié y por qué:** Conservé la recomendación de documentar brevemente cada PR para que el flujo de Git y GitHub refleje con claridad la evolución del proyecto.
+
+### Prompt #14 — Textos de título y descripción para el Pull Request y verificación de ramas base/compare
+- **Objetivo:** Redactar el título y la descripción del Pull Request en GitHub y verificar la dirección correcta entre `base` y `compare`.
+- **Técnica aplicada:** Contexto visual (captura de pantalla de GitHub `Comparing changes`) + Tarea de redacción.
+- **Prompt exacto:**
+  > "Dame los textos para poner en el titulo y descripción" *(Adjunto: captura de GitHub con `base: feat/css-mobile-first` y `compare: main`)*
+- **Resumen de respuesta de la IA:** Advirtió que en la captura `base` apuntaba a `feat/css-mobile-first` y `compare` a `main`, y entregó textos listos tanto para sincronizar `main` → `feat/css-mobile-first` como para integrar `feat/css-mobile-first` → `main` tras invertir las ramas.
+- **Qué conservé o cambié y por qué:** Verifiqué la dirección de las ramas antes de hacer merge para asegurar que `main` reciba correctamente los avances de cada feature branch.
+
+### Prompt #15 — Aclaración sobre subir cambios de main a la rama de mobile-first
+- **Objetivo:** Confirmar cómo llevar los cambios de `main` hacia `feat/css-mobile-first` sin confundirlo con un Pull Request para integrar a `main`.
+- **Técnica aplicada:** Contexto de flujo Git + Aclaración de procedimiento.
+- **Prompt exacto:**
+  > "Pero no se supone que los cambios de main debo subirlos a la rama de mobile first?"
+- **Resumen de respuesta de la IA:** Confirmó que sí se deben llevar a `feat/css-mobile-first` cuando se busca actualizar esa rama, pero indicó hacerlo desde la terminal (`git fetch origin`, `git merge origin/main`, `git push`) en lugar de usar un PR en GitHub.
+- **Qué conservé o cambié y por qué:** Conservé la sincronización local vía `git merge origin/main` para mantener `feat/css-mobile-first` alineada con `main` antes de avanzar al siguiente paso.
+
+### Prompt #16 — Confirmación del mensaje de merge en GNU nano en la terminal
+- **Objetivo:** Saber cómo guardar y cerrar el editor GNU nano que se abrió automáticamente en la terminal al ejecutar `git merge origin/main`.
+- **Técnica aplicada:** Contexto visual (captura de VS Code mostrando GNU nano en `.git/MERGE_MSG`) + Diagnóstico puntual.
+- **Prompt exacto:**
+  > "Y ahí que?" *(Adjunto: captura de VS Code con GNU nano abierto en `.git/MERGE_MSG`)*
+- **Resumen de respuesta de la IA:** Indicó que Git abrió GNU nano para confirmar el mensaje del commit de fusión y dio la secuencia exacta (`Ctrl + O`, `Enter`, `Ctrl + X`) seguida de `git push`.
+- **Qué conservé o cambié y por qué:** Conservé el mensaje predeterminado del merge para mantener trazabilidad limpia en el historial de Git.
+
+### Prompt #17 — Verificación visual del flujo de ramas y merge en GitLens
+- **Objetivo:** Confirmar si el historial de ramas, merges y push mostrado en GitLens y la terminal quedó correcto tras integrar `origin/main` en `feat/css-mobile-first`.
+- **Técnica aplicada:** Contexto visual (captura de VS Code con GitLens, editor y terminal) + Validación de flujo Git.
+- **Prompt exacto:**
+  > "Quedaría asi el flujo?" *(Adjunto: captura de VS Code mostrando el gráfico de GitLens, `index.html` y el resultado de `git merge origin/main` + `git push`)*
+- **Resumen de respuesta de la IA:** Confirmó que el flujo quedó correcto con el PR integrado en `main`, el merge de `origin/main` aplicado en `feat/css-mobile-first` y el push completado, recordando verificar la coincidencia del nombre de la imagen de programación en `assets/img/`.
+- **Qué conservé o cambié y por qué:** Conservé la estructura del historial por ramas y merges para cumplir con el criterio de flujo profesional de Git y GitHub.

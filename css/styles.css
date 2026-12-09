@@ -1,0 +1,498 @@
+/* Variables del sistema de diseño */
+:root {
+  --color-bg: #0D121C;
+  --color-surface: #1C2333;
+  --color-footer: #1E293B;
+  --color-accent: #D6F98A;
+  --color-text: #FFFFFF;
+  --color-muted: #8A93A6;
+  --color-on-accent: #0D121C;
+  --color-error: #FF6B6B;
+
+  --font-main: 'Inter', sans-serif;
+  --radius-pill: 999px;
+  --radius-card: 24px;
+}
+
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* Foco visible para teclado y texto oculto accesible */
+a:focus,
+button:focus,
+input:focus,
+summary:focus,
+label:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Etiquetas, títulos y botones */
+.section-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.section-text {
+  color: var(--color-muted);
+  font-size: 15px;
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 12px 22px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* Formularios */
+.subscribe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.subscribe-form input {
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-muted);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.subscribe-form input:invalid {
+  border-color: var(--color-error);
+}
+
+/* Header y menú móvil sin JavaScript */
+.site-header {
+  padding: 18px 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.brand-logo {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle-label {
+  padding: 8px 14px;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.site-nav {
+  display: none;
+  width: 100%;
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+}
+
+.nav-toggle:checked ~ .site-nav {
+  display: block;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-list a {
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-list a:hover {
+  color: var(--color-accent);
+}
+
+/* Hero */
+.hero {
+  padding: 48px 0;
+  text-align: center;
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-title {
+  max-width: 720px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.hero-accent {
+  color: var(--color-accent);
+}
+
+.hero-text {
+  max-width: 560px;
+  color: var(--color-muted);
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+/* Nosotros */
+.about-section {
+  padding: 48px 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.about-image {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+/* Cómo funciona (#services) */
+.services-section {
+  padding: 48px 0;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.service-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.service-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+}
+
+.service-icon img {
+  width: 20px;
+  height: 20px;
+}
+
+.service-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.service-text {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+/* Preguntas frecuentes y boletín (#faq) */
+.faq-section {
+  padding: 48px 0;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--color-surface);
+  padding: 14px 0;
+}
+
+.faq-question {
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-answer {
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+/* Testimonios (#testimonials) */
+.testimonials-section {
+  padding: 48px 0 64px;
+}
+
+.testimonials-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.testimonial-indicators {
+  display: flex;
+  gap: 8px;
+}
+
+.testimonial-indicators a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.testimonial-indicators a:hover {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.testimonials-track {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.testimonial-card {
+  padding: 24px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+}
+
+.testimonial-card:first-child {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.testimonial-card:first-child .testimonial-role,
+.testimonial-card:first-child .testimonial-quote {
+  color: var(--color-on-accent);
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.testimonial-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  object-position: top;
+}
+
+.testimonial-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.testimonial-role {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.testimonial-quote {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* Pie de página */
+.site-footer {
+  background-color: var(--color-footer);
+  padding: 24px 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.footer-links a:hover {
+  color: var(--color-accent);
+}
+
+/* Tablet y escritorio */
+@media (min-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .nav-toggle-label {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    width: auto;
+    margin-top: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .subscribe-form {
+    flex-direction: row;
+  }
+
+  .about-grid,
+  .services-grid,
+  .faq-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+
+  .testimonials-track {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-title {
+    font-size: 48px;
+  }
+
+  .about-image {
+    height: 340px;
+  }
+}
