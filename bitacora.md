@@ -28,18 +28,21 @@
   - Interacciones planificadas sin JavaScript mediante `<input type="checkbox">` + `<label>` en navegación, `<details>`/`<summary>` en preguntas frecuentes y anclas `#testimonial-1` a `#testimonial-3` en testimonios.
 
 ### Paso 3 y Paso 4: CSS Vanilla Mobile-First y Responsive
-- **Estado:** Completado
-- **Rama:** `feat/css-mobile-first`
+- **Estado:** Completado (commit realizado, subido a remoto e integrado a `main` vía Pull Request)
+- **Rama:** `feat/css-mobile-first` -> `main`
 - **Cambios realizados:**
   - Validación e integración en `assets/icons/` de los tres íconos SVG (`rocket-lunch.svg` para Publicación, `chart-pie-alt.svg` para Analítica y `headset.svg` para Acompañamiento).
   - Definición de variables CSS obligatorias en `:root` (`--color-bg`, `--color-surface`, `--color-footer`, `--color-accent`, `--color-text`, `--color-muted`, `--color-on-accent`, `--color-error`, radios de `999px` y `24px`).
   - Maquetación mobile-first desde `320px` y adaptación responsive para tablet (`768px`) y escritorio (`1024px` - `1440px`) con CSS vanilla claro y directo (Flexbox, CSS Grid, validación `:invalid`, acordeón nativo `<details>`, menú móvil con checkbox sin JS y enlaces `#testimonial-1` a `#testimonial-3`).
-  - Sincronización de `origin/main` dentro de `feat/css-mobile-first` y verificación del flujo de ramas en GitLens.
+  - Sincronización de `origin/main` dentro de `feat/css-mobile-first`, commit, push, merge hacia `main` por PR y verificación del flujo en GitLens.
 
 ### Paso 5: Plus A — Sección de Precios con Tailwind CSS v3 (CDN)
-- **Estado:** Pendiente
+- **Estado:** Completado (código de `#pricing` e íconos de `#services` integrados en `index.html`)
 - **Rama:** `feat/pricing-tailwind`
-- **Cambios realizados:** *(Pendiente)*
+- **Cambios realizados:**
+  - Carga del CDN fijo `https://cdn.tailwindcss.com/3.4.17` con `preflight: false` y configuración de colores y fuente `Inter` en el `<head>` de `index.html`.
+  - Incorporación del enlace `#pricing` en la navegación principal y construcción de la sección `#pricing` con los planes Básico (40 USD), Pro (70 USD destacado) y Empresa (110 USD), cada uno con 3 beneficios y enlace a `#faq`.
+  - Integración de los íconos `rocket-lunch.svg`, `chart-pie-alt.svg` y `headset.svg` dentro de los elementos de servicio en `#services`.
 
 ### Paso 6: Validación W3C, Despliegue en GitHub Pages y Documentación Final
 - **Estado:** Pendiente
@@ -185,3 +188,11 @@
   > "Quedaría asi el flujo?" *(Adjunto: captura de VS Code mostrando el gráfico de GitLens, `index.html` y el resultado de `git merge origin/main` + `git push`)*
 - **Resumen de respuesta de la IA:** Confirmó que el flujo quedó correcto con el PR integrado en `main`, el merge de `origin/main` aplicado en `feat/css-mobile-first` y el push completado, recordando verificar la coincidencia del nombre de la imagen de programación en `assets/img/`.
 - **Qué conservé o cambié y por qué:** Conservé la estructura del historial por ramas y merges para cumplir con el criterio de flujo profesional de Git y GitHub.
+
+### Prompt #18 — Ubicación de los íconos SVG en el HTML dentro de feat/pricing-tailwind
+- **Objetivo:** Identificar dónde ubicar los archivos `chart-pie-alt.svg`, `headset.svg` y `rocket-lunch.svg` de `assets/icons/` dentro de `index.html`.
+- **Técnica aplicada:** Contexto visual (captura de VS Code con `assets/icons/` e `index.html` en `feat/pricing-tailwind`) + Tarea específica.
+- **Prompt exacto:**
+  > "Aqui estan los nombres de mis icons, donde los debo agregar en el html? Empieza a tener en cuenta los prompts para agregar a mi bitacora.md" *(Adjunto: captura de VS Code mostrando `chart-pie-alt.svg`, `headset.svg` y `rocket-lunch.svg` en `assets/icons/`)*
+- **Resumen de respuesta de la IA:** Indicó colocar los tres SVG dentro de la sección `#services` antes de cada `<h3>` (`rocket-lunch.svg` en Publicación, `chart-pie-alt.svg` en Analítica y `headset.svg` en Acompañamiento) y entregó el bloque HTML listo junto con la bitácora actualizada.
+- **Qué conservé o cambié y por qué:** Conservé la asignación de cada ícono a su servicio correspondiente y mantuve `alt=""` con `aria-hidden="true"` por ser íconos decorativos junto al título del servicio.
