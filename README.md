@@ -1,9 +1,9 @@
-# Valhalla — Landing Page (Prueba Técnica Frontend RIWI)
+Valhalla — Landing Page (Prueba Técnica Frontend RIWI)
 
 - **Autor:** Juan Manuel Acevedo Salazar
 - **Clan:** Nakamoto | **Cohorte:** 8
-- **Repositorio:** `https://github.com/Hinalador/valhalla-landing-juan-acevedo`
-- **Sitio publicado (GitHub Pages):** `https://hinalador.github.io/valhalla-landing-juan-acevedo/`
+- **Repositorio:** `[https://github.com/Hinalador/valhalla-landing-juan-acevedo](https://github.com/Hinalador/valhalla-landing-juan-acevedo)`
+- **Sitio publicado (GitHub Pages):** `[https://hinalador.github.io/valhalla-landing-juan-acevedo/](https://hinalador.github.io/valhalla-landing-juan-acevedo/)`
 
 ---
 
@@ -15,17 +15,15 @@ Landing page para **Valhalla** (auditoría de calidad y seguridad de software) c
 
 ## Estructura del Proyecto
 
-```text
-valhalla-landing-juan-acevedo/
-├── index.html
-├── css/
-│   └── styles.css
-├── assets/
-│   ├── img/
-│   └── icons/
-├── README.md
-├── PROMPTS.md
-└── bitacora.md
+- `index.html`
+- `css/styles.css`
+- `assets/img/`
+- `assets/icons/`
+- `README.md`
+- `PROMPTS.md`
+- `bitacora.md`
+
+---
 
 ## Decisiones Técnicas y Sin JavaScript
 
