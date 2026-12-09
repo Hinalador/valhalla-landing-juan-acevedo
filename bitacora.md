@@ -37,17 +37,19 @@
   - Sincronización de `origin/main` dentro de `feat/css-mobile-first`, commit, push, merge hacia `main` por PR y verificación del flujo en GitLens.
 
 ### Paso 5: Plus A — Sección de Precios con Tailwind CSS v3 (CDN)
-- **Estado:** Completado (código de `#pricing` e íconos de `#services` integrados en `index.html`)
-- **Rama:** `feat/pricing-tailwind`
+- **Estado:** Completado (PR hacia `main` creado y fusionado)
+- **Rama:** `feat/pricing-tailwind` -> `main`
 - **Cambios realizados:**
   - Carga del CDN fijo `https://cdn.tailwindcss.com/3.4.17` con `preflight: false` y configuración de colores y fuente `Inter` en el `<head>` de `index.html`.
   - Incorporación del enlace `#pricing` en la navegación principal y construcción de la sección `#pricing` con los planes Básico (40 USD), Pro (70 USD destacado) y Empresa (110 USD), cada uno con 3 beneficios y enlace a `#faq`.
   - Integración de los íconos `rocket-lunch.svg`, `chart-pie-alt.svg` y `headset.svg` dentro de los elementos de servicio en `#services`.
 
 ### Paso 6: Validación W3C, Despliegue en GitHub Pages y Documentación Final
-- **Estado:** Pendiente
-- **Rama:** `docs/final-delivery` -> PR a `main`
-- **Cambios realizados:** *(Pendiente)*
+- **Estado:** En progreso (captura móvil guardada, validaciones W3C realizadas y subidas; tomando captura de escritorio en `1440px`)
+- **Rama:** `main` -> `docs/final-delivery`
+- **Cambios realizados:**
+  - Despliegue activo en GitHub Pages desde la rama `main`.
+  - Captura móvil guardada (`assets/img/capture-mobile.png`) y validaciones HTML y CSS ejecutadas y subidas; preparando `assets/img/capture-desktop.png` en `1440px` y el PR final de documentación.
 
 ---
 
@@ -196,3 +198,61 @@
   > "Aqui estan los nombres de mis icons, donde los debo agregar en el html? Empieza a tener en cuenta los prompts para agregar a mi bitacora.md" *(Adjunto: captura de VS Code mostrando `chart-pie-alt.svg`, `headset.svg` y `rocket-lunch.svg` en `assets/icons/`)*
 - **Resumen de respuesta de la IA:** Indicó colocar los tres SVG dentro de la sección `#services` antes de cada `<h3>` (`rocket-lunch.svg` en Publicación, `chart-pie-alt.svg` en Analítica y `headset.svg` en Acompañamiento) y entregó el bloque HTML listo junto con la bitácora actualizada.
 - **Qué conservé o cambié y por qué:** Conservé la asignación de cada ícono a su servicio correspondiente y mantuve `alt=""` con `aria-hidden="true"` por ser íconos decorativos junto al título del servicio.
+
+### Prompt #19 — Confirmación de integración de la sección de precios en feat/pricing-tailwind
+- **Objetivo:** Registrar el avance del Paso 5 tras confirmar que la sección `#pricing` con Tailwind v3 CDN quedó montada en `index.html` y avanzar hacia el cierre de la prueba.
+- **Técnica aplicada:** Contexto de estado del paso + Tarea de actualización de bitácora.
+- **Prompt exacto:**
+  > "listo"
+- **Resumen de respuesta de la IA:** Marcó el Paso 5 como listo en la bitácora, indicó los pasos finales del Paso 6 (commit/PR de `feat/pricing-tailwind`, despliegue en GitHub Pages, validación W3C y documentación en `README.md` y `PROMPTS.md`) y entregó la `bitacora.md` completa actualizada.
+- **Qué conservé o cambié y por qué:** Conservé la estructura por pasos y el registro de prompts para facilitar la redacción final de `PROMPTS.md` y `README.md`.
+
+### Prompt #20 — Verificación de la rama base al abrir el Pull Request hacia main
+- **Objetivo:** Confirmar si `main` debe quedar seleccionada como rama `base` al crear el Pull Request de `feat/pricing-tailwind`.
+- **Técnica aplicada:** Consulta puntual sobre flujo de Pull Request en GitHub.
+- **Prompt exacto:**
+  > "en cuanto a "abrir el PR hacia main" como base debo dejar main?"
+- **Resumen de respuesta de la IA:** Confirmó que `base` debe ser `main` y `compare` debe ser `feat/pricing-tailwind`, explicando que así `main` recibe los cambios desarrollados en la rama feature.
+- **Qué conservé o cambié y por qué:** Conservé la configuración `base: main` ← `compare: feat/pricing-tailwind` para integrar el avance del Plus A en `main` de forma ordenada.
+
+### Prompt #21 — Redacción de README.md y PROMPTS.md para el cierre final
+- **Objetivo:** Obtener los textos listos para copiar y pegar de `README.md` y `PROMPTS.md` para completar la documentación final de la prueba.
+- **Técnica aplicada:** Confirmación de entrega solicitada + Tarea de documentación final.
+- **Prompt exacto:**
+  > ""¿Quieres que te redacte también el texto listo para copiar y pegar de README.md y PROMPTS.md para el cierre final?" Si"
+- **Resumen de respuesta de la IA:** Entregó el contenido completo para copiar y pegar de `README.md` y `PROMPTS.md`, junto con la `bitacora.md` actualizada.
+- **Qué conservé o cambié y por qué:** Conservé el registro detallado de decisiones, arquitectura sin JS, uso acotado de Tailwind v3 CDN y prompts para el cierre de la entrega.
+
+### Prompt #22 — Guía de validación W3C tras publicar en GitHub Pages
+- **Objetivo:** Obtener los pasos y criterios para validar el HTML y el CSS publicados en GitHub Pages con las herramientas oficiales del W3C antes del cierre final.
+- **Técnica aplicada:** Contexto de despliegue completado + Consulta de validación técnica.
+- **Prompt exacto:**
+  > "Ya esta publicada en gh pages, necesito ayuda con la validacion"
+- **Resumen de respuesta de la IA:** Indicó validar la URL pública de GitHub Pages en `validator.w3.org` para HTML5 y la URL directa de `css/styles.css` en `jigsaw.w3.org/css-validator/` para CSS, además de revisar vistas móvil/escritorio y navegación por teclado para tomar las capturas finales.
+- **Qué conservé o cambié y por qué:** Conservé la validación por URI sobre el sitio desplegado y la separación de validación del `.css` propio para comprobar estándares sin interferencias del script dinámico del CDN.
+
+### Prompt #23 — Aclaración sobre ancho o ancho y alto en la prueba móvil de 320px / 375px
+- **Objetivo:** Confirmar si la medida `320px / 375px` para la captura móvil y la prueba sin scroll horizontal corresponde al ancho o a ancho y alto.
+- **Técnica aplicada:** Consulta puntual sobre configuración responsive en DevTools.
+- **Prompt exacto:**
+  > "Prueba 320px / 375px: verifica que el botón Menú abra y cierre sin JS, que no haya scroll horizontal y toma la captura assets/img/capture-mobile.png
+  >
+  > Con esto te refieres a el ancho? o ancho y alto?"
+- **Resumen de respuesta de la IA:** Aclaró que se refiere principalmente al ancho (`320px` o `375px`) en DevTools mientras el alto puede quedar estándar, y dio los pasos para ajustar la medida, probar el menú sin JS y guardar la captura.
+- **Qué conservé o cambié y por qué:** Conservé la revisión del ancho en DevTools sin scroll horizontal para asegurar que la maquetación mobile-first se adapte bien a pantallas estrechas.
+
+### Prompt #24 — Validación de la captura móvil en 375px antes de guardarla
+- **Objetivo:** Confirmar si la captura de pantalla en `375 x 780` tomada en DevTools es válida para `assets/img/capture-mobile.png`.
+- **Técnica aplicada:** Contexto visual (captura de DevTools en `375 x 780`) + Validación de entregable.
+- **Prompt exacto:**
+  > "Esta es la captura que debo subir?" *(Adjunto: captura de DevTools en `375 x 780` mostrando la vista móvil de Valhalla)*
+- **Resumen de respuesta de la IA:** Confirmó que la captura es válida al mostrar el encabezado con el botón Menú, el hero, el formulario y el inicio de Nosotros sin scroll horizontal, recordando probar la apertura/cierre del menú sin JS y recortar la barra superior si lo desea.
+- **Qué conservé o cambié y por qué:** Conservé la comprobación visual en `375px` para respaldar la maquetación mobile-first antes de pasar a la validación W3C y la captura de escritorio.
+
+### Prompt #25 — Avance tras guardar captura móvil y completar validaciones W3C
+- **Objetivo:** Registrar que la captura móvil ya fue guardada y las validaciones W3C fueron ejecutadas y subidas, pasando a la captura de escritorio.
+- **Técnica aplicada:** Actualización de estado del Paso 6 + Solicitud de siguiente acción.
+- **Prompt exacto:**
+  > "Ya la guardé, ya hice las dos validaciones y las subí. Sigue la captura en escritorio"
+- **Resumen de respuesta de la IA:** Dio los pasos para tomar y guardar la captura de escritorio en `1440px` (`assets/img/capture-desktop.png`), hacer commit/push, abrir el PR final a `main` y entregó la `bitacora.md` actualizada.
+- **Qué conservé o cambié y por qué:** Conservé la secuencia de verificación visual en escritorio para completar la documentación del repositorio antes del cierre.
