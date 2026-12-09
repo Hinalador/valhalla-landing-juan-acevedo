@@ -27,19 +27,14 @@
   - Vinculación de la tipografía `Inter` (pesos 400, 500, 600 y 700) vía Google Fonts y hoja de estilos `css/styles.css`.
   - Interacciones planificadas sin JavaScript mediante `<input type="checkbox">` + `<label>` en navegación, `<details>`/`<summary>` en preguntas frecuentes y anclas `#testimonial-1` a `#testimonial-3` en testimonios.
 
-### Paso 3: Estilos Base y CSS Mobile-First (Tokens y Componentes)
-- **Estado:** Completado (flujo verificado en GitLens y sincronizado con `origin/feat/css-mobile-first`)
+### Paso 3 y Paso 4: CSS Vanilla Mobile-First y Responsive
+- **Estado:** Completado
 - **Rama:** `feat/css-mobile-first`
 - **Cambios realizados:**
   - Validación e integración en `assets/icons/` de los tres íconos SVG (`rocket-lunch.svg` para Publicación, `chart-pie-alt.svg` para Analítica y `headset.svg` para Acompañamiento).
   - Definición de variables CSS obligatorias en `:root` (`--color-bg`, `--color-surface`, `--color-footer`, `--color-accent`, `--color-text`, `--color-muted`, `--color-on-accent`, `--color-error`, radios de `999px` y `24px`).
-  - Maquetación mobile-first desde `320px` con CSS vanilla propio: brillo radial sutil de fondo, inputs tipo píldora con validación `:invalid`, acordeón nativo `<details>` con indicador `+` animado en CSS, carrusel horizontal con `scroll-snap` y tarjeta principal destacada en color acento.
-  - Confirmación del commit de fusión (`MERGE_MSG` en GNU nano) tras integrar `origin/main` en `feat/css-mobile-first` y envío al remoto (`git push`), verificando el historial en GitLens.
-
-### Paso 4: Responsive Desktop, Menú Móvil y Carrusel CSS-Only
-- **Estado:** Pendiente
-- **Rama:** `feat/responsive-interactions`
-- **Cambios realizados:** *(Pendiente)*
+  - Maquetación mobile-first desde `320px` y adaptación responsive para tablet (`768px`) y escritorio (`1024px` - `1440px`) con CSS vanilla claro y directo (Flexbox, CSS Grid, validación `:invalid`, acordeón nativo `<details>`, menú móvil con checkbox sin JS y enlaces `#testimonial-1` a `#testimonial-3`).
+  - Sincronización de `origin/main` dentro de `feat/css-mobile-first` y verificación del flujo de ramas en GitLens.
 
 ### Paso 5: Plus A — Sección de Precios con Tailwind CSS v3 (CDN)
 - **Estado:** Pendiente
@@ -108,8 +103,8 @@
 - **Técnica aplicada:** Contexto + Restricciones + Tarea específica.
 - **Prompt exacto:**
   > "Listo pasemos al siguiente paso"
-- **Resumen de respuesta de la IA:** Indicó los 3 íconos SVG puntuales a descargar para `#services` (`icon-publish.svg`, `icon-analytics.svg`, `icon-support.svg`) y entregó el código base de `css/styles.css` mobile-first con todas las variables obligatorias, estados de validación de formulario, acordeón CSS-only con `<details>` y tarjetas de testimonios con `scroll-snap`.
-- **Qué conservé o cambié y por qué:** Conservé la separación de variables CSS en `:root` y la resolución de interacciones sin JavaScript (`details` y `scroll-snap`), ajustando las rutas locales de imágenes e íconos a la estructura de `assets/`.
+- **Resumen de respuesta de la IA:** Indicó los 3 íconos SVG puntuales a descargar para `#services` (`icon-publish.svg`, `icon-analytics.svg`, `icon-support.svg`) y entregó el código base de `css/styles.css` mobile-first con todas las variables obligatorias, estados de validación de formulario, acordeón CSS-only con `<details>` y tarjetas de testimonios.
+- **Qué conservé o cambié y por qué:** Conservé la separación de variables CSS en `:root` y la resolución de interacciones sin JavaScript (`details`), ajustando las rutas locales de imágenes e íconos a la estructura de `assets/` y simplificando selectores avanzados para defender cada línea con claridad.
 
 ### Prompt #8 — Aviso de Live Server al ejecutar checkout y editar Markdown
 - **Objetivo:** Identificar el origen del aviso de Live Server mostrado en VS Code tras ejecutar `git checkout -b feat/css-mobile-first` y confirmar que la rama quedó creada correctamente.
