@@ -51,3 +51,11 @@
   - Despliegue activo en GitHub Pages desde la rama `main` (`https://hinalador.github.io/valhalla-landing-juan-acevedo/`).
   - Validación de HTML5 en `validator.w3.org` y de CSS en `jigsaw.w3.org/css-validator/`.
   - Toma de capturas de verificación en móvil (`375px`) y escritorio (`1440px`), y consolidación de `README.md`, `PROMPTS.md` y `bitacora.md`.
+
+### Paso 7: Ajustes Visuales del Hero y la Sección Nosotros
+- **Estado:** Completado
+- **Rama:** `feat/pricing-tailwind`
+- **Cambios realizados:**
+  - Uso de `assets/img/programming.jpg` como imagen desplegada a lo ancho en el hero, con el título, la descripción y el formulario de correo sobre una capa oscura para mantener el contraste.
+  - Presentación del contenido de `#about` dentro de una tarjeta visual que acompaña a la imagen y evita que el texto quede aislado a la izquierda.
+  - Ajustes responsive y verificación visual en móvil (`375px`) y escritorio (`1440px`), sin desbordamiento horizontal.

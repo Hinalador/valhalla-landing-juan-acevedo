@@ -207,3 +207,11 @@
   > "Ya la guardé, ya hice las dos validaciones y las subí. Sigue la captura en escritorio"
 - **Resumen de respuesta de la IA:** Dio los pasos para tomar y guardar la captura de escritorio en `1440px` (`assets/img/capture-desktop.png`), hacer commit/push, abrir el PR final a `main` y entregó la `bitacora.md` actualizada.
 - **Qué conservé o cambié y por qué:** Conservé la secuencia de verificación visual en escritorio para completar la documentación del repositorio antes del cierre.
+
+### Prompt #26 — Imagen de fondo para el hero y mejora visual de Nosotros
+- **Objetivo:** Mostrar la primera imagen como fondo de la primera sección detrás del título y el formulario de correo, y dar más presencia visual al contenido de Nosotros.
+- **Técnica aplicada:** Contexto de la bitácora + Ajuste visual responsive en HTML y CSS vanilla.
+- **Prompt exacto:**
+  > "quiero que la primer imagen sea mi hero desplegada en la primer sección con el texto de "soluciones inteligentes...." y el input email encima de ella. Revisa la bitacora.md y mete los cambios siguiendo el orden de como se ha estado haciendo. ajusta la seccion de nosotros para que no quede simplemente texto pegado a la izquierda."
+- **Resumen de respuesta de la IA:** Integró `assets/img/programming.jpg` como imagen de fondo del hero, conservó el título y el formulario sobre la imagen con una capa de contraste y convirtió el contenido de Nosotros en una tarjeta junto a su imagen.
+- **Qué conservé o cambié y por qué:** Conservé la imagen de programación en `#about` tal como registra el Paso 1 y reutilicé esa imagen en el hero para no agregar otro recurso al proyecto.
